@@ -6,7 +6,7 @@ This is the wiki homepage for the JG_API library which is a Java Application Pro
 TBD
 
 ## FAQ
-You can find our Frequently Asked Questions here: [FAQ](https://github.com/JGAPI/JG_API/wiki/FAQ)
+You can find our `Frequently Asked Questions` here: [FAQ](https://github.com/JGAPI/JG_API/wiki/FAQ)
 
 ## Javadoc
 [https://docs.jgapi.dev/javadoc/](https://docs.jgapi.dev/javadoc/)
