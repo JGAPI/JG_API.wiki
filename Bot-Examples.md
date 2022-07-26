@@ -44,6 +44,7 @@ public class EventHandler extends ListenerAdapter {
 }
 ```
 # Commands with arguments
+## Main Class
 ```java
 public class Bot {
     private static JG_API jg_api;
