@@ -1,5 +1,5 @@
 # What is this library based on?
-Much of this library's style was based off the very popular Java library made for the Discord platform known as JDA (https://github.com/DV8FromTheWorld/JDA). 
+> Much of this library's style was based off the very popular Java library made for the Discord platform known as JDA (https://github.com/DV8FromTheWorld/JDA). 
 
 # Can I use JG_API commercially?
 TBD
