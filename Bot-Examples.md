@@ -92,7 +92,6 @@ public class EventHandler extends ListenerAdapter {
             if (args[1].equalsIgnoresCase("website")) {
                 message.getChannel().sendMessage("You can find our website here: jgapi.dev").queue();
             }
-            message.getChannel().sendMessage("pong!").queue();
         }
     }
 }
