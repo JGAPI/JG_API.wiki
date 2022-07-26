@@ -99,3 +99,4 @@ public class EventHandler extends ListenerAdapter {
 ```
 # Message Deletion
 TBD
+# Using consumers for success and failure of RestActions
