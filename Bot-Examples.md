@@ -1,4 +1,6 @@
-# Ping Pong Bot
+<details>
+<summary><h1>Ping Pong Bot</h1></summary>
+
 ## Main Class
 ```java
 public class Bot {
@@ -43,7 +45,11 @@ public class EventHandler extends ListenerAdapter {
     }
 }
 ```
-# Commands with arguments
+</details>
+
+<details>
+<summary><h1>Commands with arguments</h1></summary>
+
 ## Main Class
 ```java
 public class Bot {
@@ -96,7 +102,10 @@ public class EventHandler extends ListenerAdapter {
     }
 }
 ```
-# Message Deletion
+</details>
+
+<details>
+<summary><h1>Message Deletion</h1></summary>
 ## Main Class
 ```java
 public class Bot {
@@ -138,7 +147,11 @@ public class EventHandler extends ListenerAdapter {
     }
 }
 ```
-# Using consumers for success and failure of RestActions
+</details>
+
+<details>
+<summary><h1>Using consumers for success and failure of RestActions</h1></summary>
+
 ## Main Class
 ```java
 public class Bot {
@@ -190,5 +203,10 @@ public class EventHandler extends ListenerAdapter {
     }
 }
 ```
-# Using RestClient methods
+</details>
+
+<details>
+<summary><h1>Using RestClient methods</h1></summary>
+
 TBD
+</details>
