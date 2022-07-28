@@ -106,6 +106,7 @@ public class EventHandler extends ListenerAdapter {
 
 <details>
 <summary><h1>Message Deletion</h1></summary>
+
 ## Main Class
 ```java
 public class Bot {
