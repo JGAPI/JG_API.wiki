@@ -179,12 +179,12 @@ public class EventHandler extends ListenerAdapter {
 
         if (command.equalsIgnoreCase("delete")) {
             event.getMessage().delete().queue(
-                (isDeleted) -> {
-                    if (isDeleted) {
+                (isDeleted) -> { // SUCCESS BLOCK
+                    if (isDeleted) { 
                         System.out.println("The channel message was deleted successfully...");
                     }
-                },
-                Throwable::printStackTrace
+                }, // END SUCCESS BLOCK
+                Throwable::printStackTrace // FAILURE
            );
         }
     }
