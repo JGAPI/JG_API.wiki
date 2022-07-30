@@ -9,7 +9,6 @@ public class Bot {
     public static void main(String[] args) {
         try {
             jg_api = new JG_API.ClientBuilder()
-                    .setParentServerId(ConfigManager.getInstance().getProperty("GUILDED_SERVER_ID"))
                     .setToken(ConfigManager.getInstance().getProperty("GUILDED_TOKEN"))
                     .addListenerAdapter(new EventHandler())
                     .build();
@@ -58,7 +57,6 @@ public class Bot {
     public static void main(String[] args) {
         try {
             jg_api = new JG_API.ClientBuilder()
-                    .setParentServerId(ConfigManager.getInstance().getProperty("GUILDED_SERVER_ID"))
                     .setToken(ConfigManager.getInstance().getProperty("GUILDED_TOKEN"))
                     .addListenerAdapter(new EventHandler())
                     .build();
@@ -115,7 +113,6 @@ public class Bot {
     public static void main(String[] args) {
         try {
             jg_api = new JG_API.ClientBuilder()
-                    .setParentServerId(ConfigManager.getInstance().getProperty("GUILDED_SERVER_ID"))
                     .setToken(ConfigManager.getInstance().getProperty("GUILDED_TOKEN"))
                     .addListenerAdapter(new EventHandler())
                     .build();
@@ -161,7 +158,6 @@ public class Bot {
     public static void main(String[] args) {
         try {
             jg_api = new JG_API.ClientBuilder()
-                    .setParentServerId(ConfigManager.getInstance().getProperty("GUILDED_SERVER_ID"))
                     .setToken(ConfigManager.getInstance().getProperty("GUILDED_TOKEN"))
                     .addListenerAdapter(new EventHandler())
                     .build();
