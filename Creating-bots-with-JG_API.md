@@ -72,7 +72,7 @@ public class EventHandler extends ListenerAdapter {
         String messageId = message.getId();
         String channelId = message.getChannel().getId();
         event.getJGAPI().getRestClient().deleteMessage(messageId, channelId).queue(
-           (isDelete) -> {
+           (isDeleted) -> {
                if (isDeleted) System.out.println("The channel message was deleted successfully..."); 
             }, Throwable::printStackTrace);
     }
