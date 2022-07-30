@@ -59,6 +59,39 @@ public class Bot {
 }
 ```
 # Step 5: Executing RestClient methods via the queue
-TBD
+```java
+public class EventHandler extends ListenerAdapter {
+    @Override
+    public void onReadyEvent(ReadyEvent event) {
+        System.out.println(event.getJGAPI().getClientUser().getName() + " is now ready!");
+    }
+
+    @Override
+    public void onChatMessageCreatedEvent(ChatMessageCreatedEvent event) throws IOException, RestActionException {
+        ChatMessage message = event.getMessage();
+        String messageId = message.getId();
+        String channelId = message.getChannel().getId();
+        event.getJGAPI().getRestClient().deleteMessage(messageId, channelId).queue(
+           (isDelete) -> {
+               if (isDeleted) System.out.println("The channel message was deleted successfully..."); 
+            }, Throwable::printStackTrace);
+    }
+}
+```
 # Step 6: Executing RestClient methods via completion
-TBD
+```java
+public class EventHandler extends ListenerAdapter {
+    @Override
+    public void onReadyEvent(ReadyEvent event) {
+        System.out.println(event.getJGAPI().getClientUser().getName() + " is now ready!");
+    }
+
+    @Override
+    public void onChatMessageCreatedEvent(ChatMessageCreatedEvent event) throws IOException, RestActionException {
+        ChatMessage message = event.getMessage();
+        String messageId = message.getId();
+        String channelId = message.getChannel().getId();
+        boolean wasDeleted = event.getJGAPI().getRestClient().deleteMessage(messageId, channelId).complete();
+    }
+}
+```
