@@ -205,5 +205,45 @@ public class EventHandler extends ListenerAdapter {
 <details>
 <summary><h1>Using RestClient methods</h1></summary>
 
-TBD
+## Main Class
+```java
+public class Bot {
+    private static JG_API jg_api;
+
+    public static void main(String[] args) {
+        try {
+            jg_api = new JG_API.ClientBuilder()
+                    .setToken(ConfigManager.getInstance().getProperty("GUILDED_TOKEN"))
+                    .addListenerAdapter(new EventHandler())
+                    .build();
+
+            jg_api.login();
+            jg_api.start();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+}
+```
+## EventHandler
+```java
+public class EventHandler extends ListenerAdapter {
+    @Override
+    public void onReadyEvent(ReadyEvent event) {
+        System.out.println(event.getJGAPI().getClientUser().getName() + " is now ready!");
+    }
+
+    @Override
+    public void onChatMessageCreatedEvent(ChatMessageCreatedEvent event) throws IOException, RestActionException {
+        ChatMessage message = event.getMessage();
+        String messageId = message.getId();
+        String channelId = message.getChannel().getId();
+        event.getJGAPI().getRestClient().deleteMessage(messageId, channelId).queue(
+           (isDeleted) -> {
+               if (isDeleted) System.out.println("The channel message was deleted successfully..."); 
+            }, Throwable::printStackTrace);
+    }
+}
+```
 </details>
