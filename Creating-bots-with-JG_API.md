@@ -1,5 +1,10 @@
 # Step 1: Getting your bot token from Guilded
-TBD
+1. Go to the server **settings** page
+2. Click "**Bots**" on the left side and you will see all the bots in the server
+3. Click "**Create a bot**" to create a new bot
+5. Click the Kebab menu which is the icon that has 3 dots on top of each other to the right of this newly created bot
+6. Click "**Generate token**" and click "**Copy**"
+7. This is the token you will use for initializing your `JG_API` instance
 # Step 2: Creating the JG_API instance
 ```java
 public class Bot {
@@ -8,7 +13,6 @@ public class Bot {
     public static void main(String[] args) {
         try {
             jg_api = new JG_API.ClientBuilder()
-                    .setParentServerId(ConfigManager.getInstance().getProperty("GUILDED_SERVER_ID"))
                     .setToken(ConfigManager.getInstance().getProperty("GUILDED_TOKEN"))
                     .build();
 
@@ -28,3 +32,4 @@ TBD
 # Step 5: Executing RestClient methods via the queue
 TBD
 # Step 6: Executing RestClient methods via completion
+TBD
