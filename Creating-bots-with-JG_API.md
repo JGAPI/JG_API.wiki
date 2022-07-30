@@ -26,9 +26,38 @@ public class Bot {
 }
 ```
 # Step 3: Creating an event handler
-TBD
+```java
+public class EventHandler extends ListenerAdapter {
+    @Override
+    public void onReadyEvent(ReadyEvent event) {
+        System.out.println(event.getJGAPI().getClientUser().getName() + " is now ready!");
+    }
+
+    @Override
+    public void onChatMessageCreatedEvent(ChatMessageCreatedEvent event) {}
+}
+```
 # Step 4: Register the event handler
-TBD
+```java
+public class Bot {
+    private static JG_API jg_api;
+
+    public static void main(String[] args) {
+        try {
+            jg_api = new JG_API.ClientBuilder()
+                    .setToken(ConfigManager.getInstance().getProperty("GUILDED_TOKEN"))
+                    .addListenerAdapter(new EventHandler())
+                    .build();
+
+            jg_api.login();
+            jg_api.start();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+}
+```
 # Step 5: Executing RestClient methods via the queue
 TBD
 # Step 6: Executing RestClient methods via completion
