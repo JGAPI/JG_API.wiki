@@ -1,3 +1,5 @@
+> JG_API needs **Java 17+**, see [Installation](Installation) on how to add it to your project.
+
 # Step 1: Getting your bot token from Guilded
 1. Go to the server **settings** page
 2. Click "**Bots**" on the left side and you will see all the bots in the server
@@ -67,13 +69,14 @@ public class EventHandler extends ListenerAdapter {
     }
 
     @Override
-    public void onChatMessageCreatedEvent(ChatMessageCreatedEvent event) throws IOException, RestActionException {
+    public void onChatMessageCreatedEvent(ChatMessageCreatedEvent event) {
         ChatMessage message = event.getMessage();
         String messageId = message.getId();
         String channelId = message.getChannel().getId();
-        event.getJGAPI().getRestClient().deleteMessage(messageId, channelId).queue(
+        // Note the order of the arguments: the channel first, then the message
+        event.getJGAPI().getRestClient().deleteMessage(channelId, messageId).queue(
            (isDeleted) -> {
-               if (isDeleted) System.out.println("The channel message was deleted successfully..."); 
+               if (isDeleted) System.out.println("The channel message was deleted successfully...");
             }, Throwable::printStackTrace);
     }
 }
@@ -87,11 +90,21 @@ public class EventHandler extends ListenerAdapter {
     }
 
     @Override
-    public void onChatMessageCreatedEvent(ChatMessageCreatedEvent event) throws IOException, RestActionException {
+    public void onChatMessageCreatedEvent(ChatMessageCreatedEvent event) {
         ChatMessage message = event.getMessage();
-        String messageId = message.getId();
-        String channelId = message.getChannel().getId();
-        boolean wasDeleted = event.getJGAPI().getRestClient().deleteMessage(messageId, channelId).complete();
+        try {
+            boolean wasDeleted = event.getJGAPI().getRestClient()
+                    .deleteMessage(message.getChannel().getId(), message.getId())
+                    .complete(); // Blocks until Guilded answered
+        } catch (IOException | RestActionException e) {
+            e.printStackTrace();
+        }
     }
 }
 ```
+
+# Next steps
+- [Bot Examples](Bot-Examples) for more things to copy from
+- [Events](Events) to see everything your bot can react to
+- [RestActions](RestActions) to understand `queue()`, `complete()` and `submit()`
+- [Embeds and Webhooks](Embeds-and-Webhooks) for rich messages
